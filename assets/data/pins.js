@@ -1,0 +1,1 @@
+window.PINS=[["El Salvador", -88.9, 13.7], ["Kenya", 37.9, 0.2], ["Zambia", 27.8, -13.1], ["Ireland", -7.7, 53.2], ["Austria", 14.1, 47.6], ["Ohio", -84.3, 39.5], ["New York City", -73.95, 40.75]];
