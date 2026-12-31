@@ -7,7 +7,7 @@ The real one is https://www.christcommunityct.org
 
 ## See it
 
-Download this repo (green **Code** button, then **Download ZIP**), unzip it, and open `index.html`.
+**https://reesy44.github.io/christ-community-mockup/**
 
 ## What is in it
 
