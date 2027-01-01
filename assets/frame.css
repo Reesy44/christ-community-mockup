@@ -1,0 +1,64 @@
+/* How every page ends and begins. Lights and glide: glide.js. */
+
+/* ---- in by a window: the glide between pages (glide.js) ---- */
+.pane{position:absolute;max-width:none;opacity:0;pointer-events:none;transition:opacity .35s}.pane.lit,.pane.gap{opacity:1;transition:none}
+.vt .ph .still,.vt .ph canvas:not(.gap){opacity:0!important;transition:none!important}.vt-sun .ph .still,.vt-sun .ph canvas{transition:opacity .7s!important}
+::view-transition{pointer-events:none}
+::view-transition-group(glass){animation-duration:.62s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-old(glass),::view-transition-new(glass){animation:none;mix-blend-mode:normal;width:100%;height:100%;object-fit:fill}
+::view-transition-old(glass):only-child{animation:glass-out .35s both}@keyframes glass-out{to{opacity:0}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(min-width:1241px){.top .brand{view-transition-name:brand}.top nav{view-transition-name:links}.top .mb{view-transition-name:menu}::view-transition-group(brand),::view-transition-group(links),::view-transition-group(menu){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.1,1)}} /* the home page stands wider than the rooms: the bar slides across, it does not jump */
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---- outside at night ---- */
+footer.out{margin-top:-1px;background:#101815;color:#c3cfd6;padding:0 0 calc(26px + env(safe-area-inset-bottom));position:relative;overflow:clip}
+.night{position:relative;--s:max(clamp(480px,60vw,860px),45.46vw);min-height:var(--s)}
+/* the picture box keeps the picture's own shape, so the dark over the window always sits on the window */
+.ns{position:absolute;inset:0 0 auto;height:var(--s);overflow:hidden;background:#1a212d}
+.ns picture,.ns .dk{position:absolute;top:0;height:100%;width:calc(var(--s)*2.2);left:calc((100% - var(--s)*2.2)*.7)}
+.ns img{width:100%;height:100%;max-width:none;display:block}
+.ns:after{content:"";position:absolute;inset:78% 0 -1px;background:linear-gradient(rgba(16,24,21,0),rgba(16,24,21,.5) 45%,#101815)}
+/* lights: three dark strips, one for each lancet and the grass before it, that lift one after another */
+.dk{pointer-events:none}.dk i{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.3,0,.1,1)}.dk i:nth-child(2){transition-delay:.3s}.dk i:nth-child(3){transition-delay:.6s}
+.dk i:nth-child(1){background:linear-gradient(90deg,rgba(11,15,22,.42) 30%,rgba(11,15,22,.86) 60.5%,rgba(11,15,22,.86) 65.2%,rgba(11,15,22,.63) 66.7%,rgba(11,15,22,0) 68.2%)}
+.dk i:nth-child(2){background:linear-gradient(90deg,rgba(11,15,22,0) 65.2%,rgba(11,15,22,.63) 66.7%,rgba(11,15,22,.86) 68.2%,rgba(11,15,22,.86) 71.8%,rgba(11,15,22,.63) 73.3%,rgba(11,15,22,0) 74.8%)}
+.dk i:nth-child(3){background:linear-gradient(90deg,rgba(11,15,22,0) 71.8%,rgba(11,15,22,.63) 73.3%,rgba(11,15,22,.86) 74.8%,rgba(11,15,22,.86) 79.5%,rgba(11,15,22,.42) 96%)}
+.off .dk i{opacity:1;transition:none} /* lights out until you arrive: only ever added by glide.js */
+.night .nw{position:relative;padding-top:clamp(56px,8.4vw,120px);max-width:58%;color:#fff}
+.nw h2{white-space:nowrap;font-size:min(4.45vw,4rem);line-height:1.06;letter-spacing:-.012em;color:#fff;text-wrap:initial}
+.nw p{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;margin:1.15em 0 0;color:#e6ecef}.nw p b{font-weight:600;color:#fff}.nw .btns{margin-top:1.5em}
+/* ---- all the ways on ---- */
+footer.out a{color:#fff}footer.out>.wrap{position:relative}
+.nl{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,3vw,48px);padding-top:10px}
+.nl h3{margin:0;font-size:clamp(1.18rem,1.9vw,1.5rem)}.nl h3 a{display:flex;align-items:center;min-height:52px;text-decoration:none}.nl ul{margin:0;padding:0;list-style:none}
+.nl li a{display:flex;align-items:center;min-height:40px;padding:0;text-decoration:none;color:#d3dde2;line-height:1.25}.nl a:hover,.nl a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.nc{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px;margin-top:38px}.nc p{margin:0;max-width:none;display:flex;flex-wrap:wrap;gap:0 30px}
+.nc p:first-child a,.np button{display:inline-flex;align-items:center;min-height:44px;font:500 1rem/1.2 Commissioner,sans-serif;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.np button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font-size:inherit;min-height:40px}.np button:hover,.nc p:first-child a:hover{text-decoration-thickness:2px}
+/* four pieces of glass in lead: YouTube, Facebook, Instagram, X */
+.nc .pcs{gap:0;background:#070b0d;padding:3px;border-radius:3px}
+.pcs a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:600 .98rem/1 Commissioner,sans-serif;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pcs a:nth-child(1){background:linear-gradient(112deg,#b23a41,#9c2f36 45%,#842329);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);padding-right:25px}
+.pcs a:nth-child(2){background:linear-gradient(112deg,#2a7099,#1f5f86 50%,#174b6c);clip-path:polygon(12px 0,calc(100% - 8px) 0,100% 100%,3px 100%);margin-left:-9px;padding:0 25px}
+.pcs a:nth-child(3){background:linear-gradient(112deg,#377a56,#2c6647 50%,#215138);clip-path:polygon(3px 0,100% 0,calc(100% - 10px) 100%,11px 100%);margin-left:-8px;padding:0 26px 0 27px}
+.pcs a:nth-child(4){background:linear-gradient(112deg,#a06d10,#8a5d0c 50%,#724c08);clip-path:polygon(13px 0,100% 0,100% 100%,3px 100%);margin-left:-10px;padding:0 22px 0 30px}
+.pcs a:hover{filter:brightness(1.16)}.pcs a:focus-visible{outline:3px solid #fff!important;outline-offset:-8px}
+.np{margin-top:22px;font-size:.9rem;line-height:1.5;color:#a9b8c1}.np p{margin:0;max-width:1040px;text-wrap:balance}.np p+p{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}.np a{display:inline-flex;align-items:center;min-height:40px;color:#d3dde2!important}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .night{--w:max(min(114vw,480px),100vw);--s:calc(var(--w)*1.3778);min-height:0}
+  .ns picture,.ns .dk{width:var(--w);left:calc((100% - var(--w))*.5)}
+  .ns:after{inset:65.3% 0 -1px;background:linear-gradient(rgba(16,24,21,0),rgba(16,24,21,.45) 11.5%,rgba(16,24,21,.62) 28%,rgba(16,24,21,.84) 60%,#101815 96%)}
+  .dk i:nth-child(1){background:linear-gradient(90deg,rgba(11,15,22,.5) 0%,rgba(11,15,22,.86) 24%,rgba(11,15,22,.86) 38.3%,rgba(11,15,22,.63) 41.3%,rgba(11,15,22,0) 44.3%)}
+  .dk i:nth-child(2){background:linear-gradient(90deg,rgba(11,15,22,0) 38.3%,rgba(11,15,22,.63) 41.3%,rgba(11,15,22,.86) 44.3%,rgba(11,15,22,.86) 55.7%,rgba(11,15,22,.63) 58.7%,rgba(11,15,22,0) 61.7%)}
+  .dk i:nth-child(3){background:linear-gradient(90deg,rgba(11,15,22,0) 55.7%,rgba(11,15,22,.63) 58.7%,rgba(11,15,22,.86) 61.7%,rgba(11,15,22,.86) 76%,rgba(11,15,22,.5) 100%)}
+  .night .nw{max-width:none;padding-top:calc(var(--w)*.957)}
+  .nw h2{font-size:clamp(1.7rem,8.35vw,3.4rem);line-height:1.1}.nw p{font-size:1.06rem;margin-top:.6em}.nw .btns{margin-top:14px;gap:10px}
+  .nl{grid-template-columns:1fr 1fr;gap:8px 16px;padding-top:16px}.nl h3{font-size:1.18rem}.nl h3 a{min-height:44px}.nl li a{font-size:1rem}
+  .nc{margin-top:8px;gap:4px 30px}.nc p{gap:0 22px}.np{margin-top:12px;font-size:.84rem;line-height:1.45}.np p+p{gap:0 18px}
+}
+@media(min-width:620px) and (max-aspect-ratio:1/1){.nl{grid-template-columns:repeat(4,1fr)}.nl h3{font-size:1.12rem}}
+@media(max-width:430px){.nc p:first-child{justify-content:space-between;width:100%;gap:0 10px}.nc p:first-child a{font-size:.94rem}.np p+p{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;place-items:center start}.nc .pcs{width:100%}.pcs a{flex:1 1 auto;padding-inline:0!important;font-size:.95rem}.pcs a:nth-child(4){flex:0 0 58px;padding-left:8px!important}}
+@media(max-width:350px){.nw .btn{padding-inline:15px;font-size:.96rem}.pcs a{font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){.dk i{opacity:0!important}}
+@media print{.ns{display:none}footer.out{background:none;color:#000}footer.out a,.nw h2,.nw p{color:#000!important}}

@@ -1,0 +1,43 @@
+/* Color a window (kids page). Script: colour.js. The bench is the same painted wall as on the home page: glass in its opening, and its light down the wall. */
+.kw{--cw:clamp(270px,min(100vw - 40px,(100svh - 210px)/1.5),345px);position:relative;overflow:clip;background:linear-gradient(#fff,#eceff1 260px,#e4e8eb);padding-block:clamp(48px,6.4vw,92px) clamp(56px,7vw,100px)}
+.kg{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;position:relative}.kg>*{position:relative;z-index:1}.kg>.kv{z-index:0}.kt{width:100%}.kt .lead{text-wrap:balance;margin:.6em 0 0;color:#3b4a54}
+.kv{position:relative;width:var(--cw)}.kf{position:relative}.kw.js .kf{aspect-ratio:2/3}
+.kw.js .kf:before{content:"";position:absolute;inset:-3.34% -5%;background:url(throw/reveal.webp) 0 0/100% 100%}
+.kf canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:none}
+.kf canvas:focus-visible{outline:none;box-shadow:none}.kf svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;overflow:visible}.kf canvas:focus-visible~svg{opacity:1}
+.kf path{fill:none;stroke-linejoin:round;stroke:#14191d;stroke-width:15}.kf path+path{stroke:#ffc83d;stroke-width:8}
+.kw button,.kh button{touch-action:manipulation}.ko{width:100%;height:auto}.kw:not(.js) .kv{margin-top:28px}.kw.js .ko{display:none}
+/* its light on the wall: a picture of 60 by 96 dots, stretched */
+.kl{position:absolute;opacity:.66;pointer-events:none;width:calc(var(--cw)*1.304);left:calc(var(--cw)*-.152);top:calc(var(--cw)*1.30);height:calc(var(--cw)*1.5);transform:skewX(-20deg);transform-origin:0 12%;-webkit-mask:linear-gradient(#000 20%,rgba(0,0,0,.55) 52%,transparent 82%);mask:linear-gradient(#000 20%,rgba(0,0,0,.55) 52%,transparent 82%);transition:none}.kw:not(.js) .kl{display:none}
+/* which window */
+.kp{display:flex;justify-content:space-between;gap:10px;margin:22px 0 20px;width:min(100%,345px)}.kp button{appearance:none;border:0;background:none;padding:6px 8px 4px;cursor:pointer;color:var(--ink);font:500 1rem/1.2 Commissioner,sans-serif;position:relative;border-radius:3px}.kp canvas{display:block;width:56px;height:84px;opacity:1;transition:transform .25s cubic-bezier(.3,0,.1,1)}.kp span{display:block;margin-top:8px;padding-bottom:5px;border-bottom:3px solid transparent}
+.kp button[aria-pressed=true]{font-weight:650}.kp button[aria-pressed=true] span{border-color:var(--ink)}.kp button:hover canvas{transform:translateY(-3px)}
+@media(max-width:360px){.kp{gap:0}.kp button{padding-inline:5px}}
+/* ten pieces of glass */
+.kc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(var(--cw),330px);margin-top:16px}
+.kc button{appearance:none;border:0;padding:0;height:54px;cursor:pointer;border-radius:3px;background:url(img/chips.webp) 0 0/1000% 100%;box-shadow:0 0 0 2px #14191d,0 3px 5px 1px rgba(20,30,38,.28);transition:transform .25s cubic-bezier(.3,0,.1,1),box-shadow .25s}
+.kc button[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 0 0 2px #14191d,0 0 0 4.5px #fff,0 0 0 7.5px #1f2b33,0 12px 10px 1px rgba(20,30,38,.34);z-index:1;position:relative}.kc button:focus-visible{outline:3px solid var(--goldlit);outline-offset:8px;box-shadow:0 0 0 2px #14191d,0 0 0 4.5px #fff,0 0 0 7.5px #1f2b33}
+.kb{width:min(var(--cw),330px);margin-top:22px}.kb [data-hang]{width:100%;min-height:58px;font-size:1.15rem}.kb>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.kb .o{min-height:48px;background:rgba(255,255,255,.5);padding-inline:8px}.kb .o:disabled{opacity:1;color:#4b5862!important;background:none;box-shadow:inset 0 0 0 1.5px #a9b5bc}
+.kpr{grid-column:1/-1;justify-self:center;appearance:none;border:0;background:none;padding:0;min-height:44px;cursor:pointer;color:var(--ink);font:500 1rem/1.2 Commissioner,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}.kpr:hover{text-decoration-thickness:2px}
+.ks{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}.ks.see{position:static;width:auto;height:auto;clip-path:none;margin:10px 0 0;font-weight:600}
+.kn{display:none}
+/* wide: the glass on the left, everything for it on the right */
+@media(min-width:861px) and (min-aspect-ratio:1/1),(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:480px){
+  .kw{--cw:clamp(280px,(100svh - 130px)/1.5,440px)}.kg{grid-template-columns:var(--cw) minmax(0,460px);grid-template-rows:auto auto auto 1fr;column-gap:clamp(48px,9vw,130px);justify-items:start;justify-content:start}
+  .kv{grid-column:1;grid-row:1/6}.kt,.kp,.kc,.kb,.ks{grid-column:2}.kt h2{white-space:nowrap}.kt{padding-top:14px}.kp{margin:30px 0 30px -8px;gap:16px}.kp canvas{width:76px;height:114px}.kc{width:100%;max-width:400px;margin:0;gap:12px}.kc button{height:66px}.kb{width:100%;max-width:400px;margin-top:30px}.kpr{justify-self:start}.kl{height:calc(var(--cw)*1.12);-webkit-mask:linear-gradient(#000 20%,rgba(0,0,0,.6) 40%,transparent 76%);mask:linear-gradient(#000 20%,rgba(0,0,0,.6) 40%,transparent 76%)}
+}
+@media(min-width:861px) and (min-aspect-ratio:1/1) and (min-height:481px){.kw{padding-bottom:clamp(150px,17vw,260px)}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.kp{margin:12px 0 14px -8px}.kp canvas{width:40px;height:60px}.kc{max-width:330px;gap:8px}.kc button{height:46px}.kb{max-width:330px;margin-top:16px}.kb .btn{min-height:48px}.kt .lead{font-size:1.05rem}}
+/* on the wall: the words and buttons under the title */
+.kh .btn{min-height:48px}.ki{margin:1.1em 0 0;font-weight:600;color:var(--ink)}.ki+.kh{margin-top:.8em}.kq{margin:.9em 0 0;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}.kq:empty{display:none}.ph h1:focus{outline:none!important;box-shadow:none!important}
+.kfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;transform-origin:0 0;transition:opacity .4s;will-change:transform}
+@media(max-width:760px),(max-aspect-ratio:1/1){.ph .tx.on{padding-top:20px}.ph .tx.on h1{font-size:min(2.7rem,9.7vw)}.ph .tx.on .lead{margin:.45em 0 .2em}.kh,.ki+.kh{margin-top:14px;gap:10px}.ki{margin-top:14px}.kh .btn{padding-inline:15px;font-size:.98rem}.kt{text-align:left}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:480px){.ph .tx>.kh{max-width:none;flex-wrap:nowrap;margin-top:14px;gap:9px}.kh .btn{padding-inline:12px;font-size:.92rem;min-height:44px;white-space:nowrap}.kq{margin-top:.5em}.ki{display:none}}
+@media(min-width:561px) and (max-aspect-ratio:1/1){.kw{--cw:clamp(345px,(100svh - 230px)/1.5,440px)}.kt{text-align:center}.kc,.kb{width:min(var(--cw),400px)}.kc{gap:12px}.kc button{height:64px}.kp{gap:20px}}
+/* while you worship, and four lines for home: the same wall goes on */
+.kwall{background:linear-gradient(#e4e8eb,var(--wall))}.kwall .lead{color:#46555f}.kw+.kwall{padding-top:clamp(40px,5vw,72px)}.kwall+.wallbg{padding-top:0}
+.kd{display:grid;grid-template-columns:minmax(0,560px) minmax(0,240px);gap:40px clamp(48px,11vw,170px);align-items:center}.kd .people{grid-template-columns:minmax(0,240px)}.kd .lead{margin-top:.8em}
+.khome ul{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;max-width:50em}.khome li{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.6;margin:0 0 1.05em}.khome b{font:400 1.18em/1.3 Glyphic,serif}.khome li a{display:inline-block;padding:7px 0;margin:-7px 0}
+@media(max-width:760px){.kd{grid-template-columns:minmax(0,1fr);gap:34px}.kd .people{grid-template-columns:180px}}
+/* printed: one page, black lines to color by hand */
+@media print{@page{margin:14mm}body>*:not(main),main>*:not(.kw),.kt,.kp,.kc,.kb,.ks,.kl,.kf canvas,.kf svg,.kf:before{display:none!important}.kw{background:none;padding:0;overflow:visible}.kw .kg{display:block;padding:0}.kv{width:100%}.kw.js .kf{aspect-ratio:auto}.kw .ko{display:block!important;height:232mm;width:auto;max-width:100%;margin:0 auto}.kn{display:block;text-align:center;font-size:10pt;margin:6mm auto 0;color:#000;max-width:none}}

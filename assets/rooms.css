@@ -1,0 +1,21 @@
+/* The rooms: the top of every inner page at its own hour of the day. --room is the bare wall of each hour, shown until the picture is there. */
+.ph{--room:#cdd0d2;background:var(--room)}.ph .lead{color:#2b3942;text-wrap:balance}
+.ph[data-look=night]{--room:#363b4a;--under:#14161f}.ph[data-look=dusk]{--room:#7b7a93;--under:#2a2431}.ph[data-look=floor]{--room:#bfc2c6}.ph[data-look=front]{--room:#caccce}.ph[data-look=centre]{--room:#c6c9cc}
+.ph .art{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ph[data-look=night] h1,.ph[data-look=dusk] h1{color:#fff}.ph[data-look=night] .lead,.ph[data-look=dusk] .lead{color:#fff}
+/* the shade behind the white menu words, in the colour of the evening wall */
+body:has(.ph[data-look=dusk]) .dark .bar:not(.on):before{background:linear-gradient(rgba(42,36,49,.55),transparent)}body:has(.ph[data-look=night]) .dark .bar:not(.on):before{background:linear-gradient(rgba(20,22,31,.5),transparent)}
+.ph[data-look=centre] .still{object-position:50% 50%}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .ph{background:none}.ph .art{background:var(--room)}
+  .ph[data-look=night],.ph[data-look=dusk]{background:var(--under)}.ph[data-look=night] .art:after,.ph[data-look=dusk] .art:after{content:"";position:absolute;inset:auto 0 0;height:52px;background:linear-gradient(transparent,var(--under));pointer-events:none}.ph[data-look=night] .tx,.ph[data-look=dusk] .tx{padding-bottom:44px}
+}
+@media(min-width:600px) and (max-width:760px),(min-width:600px) and (max-aspect-ratio:1/1){.ph h1{font-size:clamp(2.9rem,7.2vw,4.9rem)}.ph .tx{padding-top:40px}}
+/* wide: words stay beside the glass, and in the room seen from above they stay on the wall, which ends at 55% there */
+@media(min-width:761px) and (min-aspect-ratio:1/1){.ph[data-look=centre] .tx>*{max-width:30%}.ph[data-look=floor] .tx{height:calc(var(--h)*.55);padding-block:74px 0}.ph[data-look=floor] h1{font-size:clamp(2.3rem,4.5vw,4.1rem)}
+  /* at dusk the light can be pulled right across the words: the far end of the wall is already a little darker */
+  .ph[data-look=dusk] .tx{isolation:isolate}.ph[data-look=dusk] .tx:before{content:"";position:absolute;inset:0 auto 0 calc(50% - 50vw);width:64vw;max-width:none;z-index:-1;background:linear-gradient(90deg,rgba(42,36,49,.36),rgba(42,36,49,.28) 62%,transparent);pointer-events:none}}
+/* a phone held sideways: window and words together on one screen */
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:480px){.ph{--h:max(300px,calc(100svh - 36px))}.ph .tx{padding-top:54px;padding-bottom:24px}.ph h1{font-size:2.3rem}.ph .lead{font-size:1.08rem;line-height:1.45;margin-top:.6em}.ph[data-look=floor] .tx{padding-top:60px}.ph[data-look=floor] .tx>*{max-width:57%}.ph[data-look=floor] .lead{font-size:1rem;line-height:1.35;margin-top:.4em}}
+/* without scripts the bar cannot turn white while scrolling, so it stays at the top of the page */
+@media(scripting:none){.top{position:relative}}

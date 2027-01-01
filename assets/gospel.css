@@ -1,0 +1,32 @@
+/* The gospel in broken glass. States sit on .gsp: data-s (god man christ response), .down (in a heap), .cross (light in the cross), .quick, .now, .shine */
+.gsp{--t:.62s;padding-block:clamp(40px,6vw,92px) clamp(56px,7vw,104px)!important;overflow:hidden;overflow:clip}
+.gsp .wrap{display:grid;gap:14px}
+.gc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;scroll-margin-top:74px}
+.gc button{font:600 1rem Commissioner,"Segoe UI",sans-serif;min-height:48px;padding:6px 2px;border:1.5px solid #566874;border-radius:3px;background:none;color:#fff;cursor:pointer;touch-action:manipulation}
+.gc button:hover{border-color:#a9b8c1}.gc button[aria-pressed=true]{background:var(--goldlit);border-color:var(--goldlit);color:var(--ink)}
+.gg{min-width:0;text-align:center}.gc,.gt,.cap{position:relative;z-index:1}.gw{position:relative;width:242px;margin:auto}
+.gs{position:relative;display:block;width:100%;height:auto;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cast{position:absolute;left:0;top:97.6%;width:100%;height:auto;overflow:visible;opacity:.34;transition:opacity .9s;pointer-events:none}.cast .cx{opacity:0;transition:opacity .9s}.cross .cast{opacity:.5}.cross .cast .cx{opacity:1}.cast .cc{transition:opacity .8s .75s}.down .cast .cc{opacity:0;transition:opacity .4s}
+.glow{position:absolute;inset:-34% -62%;pointer-events:none;opacity:.26;transition:opacity 1.1s;background:radial-gradient(ellipse 50% 50% at 50% 42%,rgba(190,215,232,.5),rgba(190,215,232,.18) 45%,rgba(190,215,232,0) 72%)}
+.gw:before{content:"";position:absolute;inset:-34% -62%;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse 30% 50% at 50% 46%,rgba(255,222,140,.42),rgba(255,222,140,.2) 42%,rgba(255,222,140,.06) 72%,rgba(255,222,140,0)),radial-gradient(ellipse 50% 34% at 50% 39.5%,rgba(255,222,140,.34),rgba(255,222,140,.15) 42%,rgba(255,222,140,.045) 72%,rgba(255,222,140,0))}
+.cross .gw:before{opacity:1;transition-duration:1.1s}.cross .glow,.down .glow{opacity:0}
+.home path{fill:none;stroke:#7f929e;stroke-width:1.1;stroke-dasharray:3 4;opacity:0;transition:opacity .5s}.down .home path{opacity:.55;transition-delay:.5s}
+.sill{fill:#8c9aa3;transition:fill .8s}.cross .sill{fill:#f0d79a}
+.x{opacity:0;transition:opacity .35s}.xv,.xh{transform-box:fill-box;transition:transform 0s .36s}.xv{transform-origin:50% 0;transform:scaleY(0)}.xh{transform-origin:50% 50%;transform:scaleX(0)}
+.cross .x{opacity:1;transition-duration:.12s}.cross .xv,.cross .xh{transform:none}.cross .xv{transition:transform .7s cubic-bezier(.45,0,.2,1)}.cross .xh{transition:transform .46s .26s cubic-bezier(.2,.6,.2,1)}
+.p{transform-box:fill-box;transform-origin:50% 50%;transform:translate(0px,0px) scale(1,1) rotate(0deg);transition:transform var(--t) cubic-bezier(.3,1.28,.5,1) var(--b)}
+.down .p{transform:translate(var(--dx),var(--dy)) scale(1,var(--k)) rotate(var(--r));transition:transform .9s cubic-bezier(.5,0,.9,.6) var(--d)}
+.h{stroke:url(#ed);stroke-width:1.2}.h0{fill:url(#h0)}.h1{fill:url(#h1)}.h2{fill:url(#h2)}.h3{fill:url(#h3)}
+.y{fill:#59636b;opacity:0;transition:opacity .3s calc(var(--b) + var(--t)*.62)}.down .y{opacity:.8;transition:opacity .6s calc(var(--d) + .35s)}
+.f{fill:#fff;opacity:0}.shine .f{animation:glint .55s ease-out var(--w,var(--s)) both}@keyframes glint{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+.quick.down .p{transition-duration:.34s;transition-delay:calc(var(--d)*.17)}.quick.down .y{transition-duration:.2s;transition-delay:calc(var(--d)*.17)}
+.gsp.now *{transition:none!important}
+.p.up{transform:none!important}
+.cap{display:flex;align-items:center;justify-content:center;min-height:50px;margin:8px auto 0;color:#e6ecef;font-size:1rem;line-height:1.35;position:relative}.cap .btn{min-height:46px;animation:capin .4s .7s both}@keyframes capin{from{opacity:0}}
+.gt{min-width:0}.gt h2{outline:none;box-shadow:none}.gt .say{font-size:1.3rem;line-height:1.5;margin:.55em 0 .8em;color:#f2f5f6}.gsp .refs{color:#b9c6ce;margin:0}.gsp .refs a{white-space:nowrap}.gt .btns{margin-top:1.3em}
+.gt [data-a]+[data-a]{margin-top:2.4em}.js .gt [data-a]{margin:0}
+@media(min-width:700px){.gsp .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:clamp(36px,6vw,96px);row-gap:clamp(20px,3.4vw,46px)}.gg{grid-column:1;grid-row:1/3}.gc{grid-column:2}.gt{grid-column:2}
+ .gw{width:min(100%,453px,calc((100svh - 190px)*.808));min-width:218px}.cap{margin-top:18px}.gsp:not(.js) .gt{grid-row:1/3}}
+@media(min-width:1100px){.gc{gap:10px;max-width:560px}.gc button{min-height:52px;font-size:1.06rem}.gt h2{font-size:3.5rem}.gt .say{font-size:1.45rem;max-width:27em}}
+@media(max-width:360px){.gc button{font-size:.88rem}.gc{gap:6px}.cap{font-size:.9rem}.gt .say{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.shine .f,.cap .btn{animation:none}}

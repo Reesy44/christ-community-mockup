@@ -1,0 +1,52 @@
+/* The lamp room: sermons.html. One dark wall from the lamp in the header down to the evening outside. Moving parts: rose.js, hymn.js */
+.lamp{--ease:cubic-bezier(.3,0,.1,1);position:relative;overflow:hidden;overflow:clip;color:#e6ecef;background:linear-gradient(#14161f,#171a25 1100px,#191d29 62%,#1b202d calc(100% - 420px),#27303f)}
+.lamp .deep{background:none}.lamp section{position:relative;padding-block:clamp(52px,7vw,104px)}.lamp .lead{color:#d3dbe0}.lamp .note{color:#b4c1c9}.lamp h2,.lamp h3{color:#fff}
+.lamp .btn,.ph .btn{background:var(--goldlit);color:var(--ink)!important}.lamp .btn.o{background:none;color:#fff!important}
+.ph .now{color:#e6ecef;font-size:1.1rem;line-height:1.5;margin:.5em 0 0;max-width:26em!important}.ph .now b{color:#fff;font-weight:650}.ph .now .cm{display:none}.ph .wl{margin:1.1em 0 0}
+.lamp .sv b{color:#fff}.lamp .sv span{color:#c3cfd6}.lamp .sv button{background:var(--goldlit)}.lamp .sv button:before{border-left-color:var(--ink)}.lamp .sv.on button:before{border-color:var(--ink)}.lamp .sv button:hover{background:#ffd268}
+/* ---- the rose ---- */
+.cast{position:absolute;pointer-events:none}.cast i{position:absolute;background-repeat:no-repeat}
+.rs .wrap{--d:min(560px,42vw,calc(100svh - 190px));display:grid;grid-template-columns:var(--d) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,4.5vw,64px)}
+.rh,.rn,.ro{position:relative;z-index:1;grid-column:2}.rh .lead{margin:.7em 0 0}
+.rw{grid-column:1;grid-row:1/4;align-self:start;position:sticky;top:94px;margin:0;width:var(--d)}.rw .g,.pw .g{display:block;width:100%;height:auto}.rw svg,.pw svg{position:absolute;left:0;top:0;width:100%;height:auto;display:block;overflow:visible}
+.rw .cast{top:calc(var(--d)*.86)}.rw .cast .j{opacity:.34}.rw .cast .c{opacity:0;transition:opacity .9s var(--ease)}.rw .cast .c.on{opacity:.46}.rw.sing .cast .c.on{opacity:.54}
+/* narrower screens: the light falls across the words, so it is softer */
+@media(max-width:1279px){.rw .cast .j{opacity:.26}.rw .cast .c.on{opacity:.46}.rw.sing .cast .c.on{opacity:.5}}
+.gd{fill:#070a10;opacity:.46}.k{fill:#070a10;opacity:.56;cursor:pointer;transition:opacity .5s var(--ease);-webkit-tap-highlight-color:transparent;touch-action:manipulation}.k.hint{opacity:.24}.k.on{opacity:0}
+.jw{position:absolute;left:50%;top:calc(var(--d)*.5);width:calc(var(--d)*.262);height:calc(var(--d)*.262);transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;cursor:pointer;background:radial-gradient(circle,rgba(255,244,205,.55),rgba(255,226,140,0) 68%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lamp .jw:focus-visible{border-radius:50%;outline:3px solid #fff;outline-offset:4px}.jw:before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border:solid transparent;border-width:calc(var(--d)*.027) 0 calc(var(--d)*.027) calc(var(--d)*.045);border-left-color:#241a0c}.jw.on:before{border:0;border-inline:calc(var(--d)*.014) solid #241a0c;width:calc(var(--d)*.042);height:calc(var(--d)*.05);left:50%}
+.jw:hover{background:radial-gradient(circle,rgba(255,250,228,.85),rgba(255,226,140,0) 72%)}
+.rw figcaption{position:relative;z-index:1;margin:16px auto 0;text-align:center;font-size:1rem;line-height:1.45;color:#eef2f4;text-wrap:balance}.rw figcaption b{color:#fff;font-weight:600}.nx{display:none}
+/* the twelve names: each has its petal, standing where it stands in the rose */
+.rn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;margin:20px -8px 0}.rn button{display:flex;align-items:center;gap:10px;min-height:47px;padding:4px 6px 4px 8px;border:0;border-radius:3px;background:none;color:#e6ecef;font:500 1rem/1.2 Commissioner,"Segoe UI",sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}.rn svg{flex:none;width:36px;height:36px;border-radius:50%;background:#0a0c12}.rn circle{fill:#4d5a64}
+@media(hover:hover){.rn button:hover{background:rgba(255,255,255,.1)}}.rn button.hint{background:rgba(255,255,255,.1)}.rn button[aria-checked=true]{background:var(--goldlit);color:var(--ink)}.rn button[aria-checked=true] circle{fill:#ffe9a0}
+.ro{margin-top:clamp(30px,3.4vw,46px);min-height:640px}.ro h3{font-size:clamp(1.7rem,2.48vw,2.7rem);line-height:1.08}.ro [data-meta]{margin:.5em 0 .7em;font-size:1rem}.ro .yr{margin:20px 0 2px;font:600 1rem/1.4 Commissioner,sans-serif;color:#b4c1c9}.ro .yr:first-child{margin-top:0}.ro .btn{margin-top:14px}.ro .by{margin:22px 0 0}
+/* ---- the search ---- */
+.fh{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(36px,6vw,84px);align-items:end;margin-bottom:22px}.fh input{max-width:none;color:var(--ink);border-color:#fff}.lamp .chips{margin:0 0 20px}.fm .wrap{position:relative;z-index:1}.fm #sn{margin:0 0 10px}.fm .note,.fm .sv span{color:#eef2f4}
+.fm #sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px clamp(36px,6vw,84px)}
+/* ---- six panes ---- */
+.hy .wrap{--d:min(560px,44vw,calc((100svh - 190px)*1.16));display:grid;grid-template-columns:minmax(0,1fr) var(--d);grid-template-rows:auto 1fr;column-gap:clamp(36px,6vw,84px)}.hy{scroll-margin-top:-52px}.hh{align-self:end}.hh .lead{margin:.7em 0 0}.hh,.hv{position:relative;z-index:1}
+.pw{grid-column:2;grid-row:1/3;position:relative;width:var(--d);justify-self:end;align-self:start}.pw:after{content:"";position:absolute;left:-2.5%;right:-2.5%;top:100%;height:7px;margin-top:-4px;border-radius:1px;background:linear-gradient(#77858f,#3b4650 45%,#232b35)}
+/* seen on the floor below the sill, so it lies flat */
+.pw .cast{--sq:.44;top:100%}.pw .cast .c{opacity:0;transition:opacity 1.3s ease-out}.pw .cast .c.on{opacity:.62;transition-duration:.35s}.pw .cast .c.now{opacity:.9;transition-duration:.08s}
+.dk{fill:#070a10;opacity:.62;transition:opacity 1.2s ease-out}.on .dk{opacity:0;transition-duration:.35s}.now .dk{opacity:0;transition-duration:.06s}.fl{fill:#fff6d8;opacity:0;transition:opacity .7s ease-out}.now .fl{opacity:.26;transition-duration:.05s}.gl{fill:none;stroke:#ffd76a;stroke-width:9;opacity:0;transition:opacity .35s}.on .gl{opacity:1}.whole .gl{opacity:0}
+.ps{position:absolute;inset:0}.ps button{position:absolute;bottom:0;width:16.667%;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.lamp .ps button:focus-visible{outline:3px solid #fff;outline-offset:1px;border-radius:40px 40px 2px 2px}
+/* the verse is there from the start, unlit; every tap lights a syllable */
+.vs{margin:clamp(22px,3vw,40px) 0 0;max-width:none;font:400 clamp(1.05rem,2.02vw,1.8rem)/1.42 Glyphic,Georgia,serif;color:#8795a0}.vs .l{display:block;white-space:nowrap}.vs [data-m]{transition:color .5s ease-out}.vs .lit{color:#ffe7a6;transition-duration:.1s}
+.hy .sm{margin:clamp(20px,2.4vw,34px) 0 0;max-width:34em}.end{margin-top:26px}.end h3{font-size:1.9rem;margin-bottom:8px}.end .btn{margin-top:12px}
+.hy{padding-bottom:clamp(60px,15vw,230px)!important}.lamp .wt{padding-top:clamp(30px,3vw,50px)}.wt .two img{border-radius:3px;max-width:min(100%,505px);max-height:70svh;object-fit:cover;object-position:50% 60%}
+@media(min-width:600px) and (max-width:860px){.wt .two{grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:32px}}
+/* without scripts: the whole rose is lit, and the podcast links take over */
+@media(scripting:none){.lamp .js,.k,.gd,.jw{display:none!important}.rs .wrap{align-items:center}.rs noscript{grid-column:2;position:relative;z-index:1}.rw .cast .c{opacity:.3}}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.ph .art:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(rgba(20,22,31,0),#14161f);pointer-events:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .rs .wrap{--d:min(calc(100vw - 48px),480px);display:flex;flex-direction:column}.rw{order:2;position:relative;top:0;align-self:center;margin-top:22px;scroll-margin-top:-18px}.ro{order:3;margin-top:22px;min-height:0}.nx{order:2;display:block;position:relative;z-index:1;align-self:center;margin:2px 0 0;padding:10px 0;min-height:44px;font-size:1rem;line-height:1.5;text-align:center}.nx a{color:#fff;padding:10px 0;text-underline-offset:.24em}.rn{order:4;margin-top:30px;scroll-margin-top:0}.rs noscript{order:5;margin-top:24px}
+ /* here the light falls across the words, so it is softer and the words are brighter */
+ .rw .cast .j{opacity:.2}.rw .cast .c.on{opacity:.4}.rw.sing .cast .c.on{opacity:.45}.ro :is(.note,.sv span,.yr),.rw figcaption{color:#eef2f4}
+ .rw figcaption{margin-top:12px;font-size:.98rem}.fh{grid-template-columns:1fr}.fm #sl{grid-template-columns:minmax(0,1fr)}
+ .ro h3{font-size:clamp(1.6rem,7.3vw,2.6rem)}
+ .hy{scroll-margin-top:-44px}.hy .wrap{--d:min(calc(100vw - 48px),560px);display:block}.pw .cast{--sq:.27}.pw{margin:10px auto 0}.vs{margin-top:calc(min(100vw - 48px,560px)*.3);font-size:clamp(.96rem,4.95vw,1.8rem)}.vs .l{white-space:normal}.hv{max-width:560px;margin-inline:auto}
+}
+@media(max-width:480px){.rn button:nth-child(-n+2){grid-column:1/-1}}
+/* a phone held sideways */
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:480px){.ph .now{display:none}.ph .wl{margin-top:.5em}.ph .wl .btn{min-height:44px}.lamp .rs .wrap{--d:min(40vw,calc(100svh - 122px))}.rw{top:70px}.rw figcaption{margin-top:6px;font-size:.92rem;line-height:1.3}.lamp .hy .wrap{--d:min(46vw,calc((100svh - 96px)*1.16))}.ro{min-height:0}}

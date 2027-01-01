@@ -1,0 +1,21 @@
+/* the sun on its brass line, at the top of the home page */
+.sun{position:absolute;left:var(--pad);right:var(--pad);top:57px}
+.sun .sunbar{--a:calc(11px + (100% - 22px)*var(--r,.24));--b:calc(11px + (100% - 22px)*var(--s,.76))}
+.sun .sunbar{background:radial-gradient(circle 4px at var(--a) 50%,#ffe9a0 3px,rgba(255,233,160,0) 4px),radial-gradient(circle 4px at var(--b) 50%,#ffe9a0 3px,rgba(255,233,160,0) 4px)}
+.sun .sunbar::-webkit-slider-runnable-track{border-radius:2px;background:linear-gradient(90deg,rgba(222,186,104,.5) var(--a),#f0cd78 var(--a) var(--b),rgba(222,186,104,.5) var(--b));box-shadow:0 0 0 1px rgba(20,28,35,.4),0 1px 12px 2px rgba(14,20,26,.45)}
+.sun .sunbar::-moz-range-track{border-radius:2px;background:#f0cd78;box-shadow:0 0 0 1px rgba(20,28,35,.4)}
+.sun .sunbar::-webkit-slider-thumb{box-shadow:0 0 16px 3px rgba(255,205,100,.6)}.sun .sunbar::-moz-range-thumb{box-shadow:0 0 16px 3px rgba(255,205,100,.6)}
+.sun .sunbar:focus-visible{outline:none}.sun .sunbar:focus-visible::-webkit-slider-thumb{outline:3px solid #fff3c4;outline-offset:3px;box-shadow:0 0 0 3px #1f2b33,0 0 22px 8px rgba(255,205,100,.7)}.sun .sunbar:focus-visible::-moz-range-thumb{outline:3px solid #fff3c4;outline-offset:3px}
+.sun button{appearance:none;position:absolute;right:0;top:32px;min-height:44px;margin:0;padding:0 2px 12px;border:0;background:none;color:#fff;font:500 .88rem/1.3 Commissioner,sans-serif;text-align:right;white-space:nowrap;cursor:pointer;text-shadow:0 1px 3px rgba(14,20,26,.75),0 0 10px rgba(14,20,26,.8)}
+.sun u{margin-left:.7em;text-underline-offset:.2em}
+.still.over{opacity:0;transition:opacity .4s}.still.over.in{opacity:1}
+.s2 small{display:block;font-size:.92rem;line-height:1.45;margin-top:.35em;color:#cfd9df}
+@media(max-width:760px){.s2{padding-bottom:6vh;font-size:1rem}.s2 p{line-height:1.5;padding:11px 18px}.s2 small{font-size:.88rem}}
+@media(min-width:761px) and (min-aspect-ratio:1001/1000){.sun{left:var(--x,75%);right:auto;width:340px;margin-left:-170px;top:75px}.sun button{top:36px;left:50%;right:auto;transform:translateX(-50%);text-align:center}}
+/* the menu stays readable while the bright glass passes behind it */
+.dark .bar:not(.on):after{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(18,25,31,.9) 0 62%,rgba(18,25,31,0));opacity:0;transition:opacity .3s}.dark.overglass .bar:not(.on):after{opacity:1}
+.s1 .cm{display:block;width:fit-content}.hero .still{object-position:75% 50%}@media(max-width:760px),(max-aspect-ratio:1/1){.s1 .cm{display:none}.hero .still{object-position:50% 18%}}@media(max-width:600px){.hero .still{object-position:50% 0}}
+@media(max-height:480px){.sun{display:none}}
+@media(max-width:350px){.hero .s1{margin-bottom:54px}}
+/* without JavaScript: the day picture and every word */
+@media(scripting:none){.hero{height:auto}.hero .stage{position:relative;height:100svh}.hero .s2,.hero .s3{display:none}.plain3{display:block}}
