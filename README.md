@@ -21,5 +21,5 @@ The real one is https://www.christcommunityct.org
 - An index of where every old page went, and a page of questions for the church.
 
 Words and names were read from the church's website on December 25, 2026, its public calendar and messages on
-January 1, 2027, so check them with the church. Church photos and logos belong to their owners.
+January 2, 2027, so check them with the church. Church photos and logos belong to their owners.
 The two fonts are under the SIL Open Font License (see `assets/fonts`).

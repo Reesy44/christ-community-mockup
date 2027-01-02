@@ -12,7 +12,9 @@
 .rw .cast{top:calc(var(--d)*.86)}.rw .cast .j{opacity:.34}.rw .cast .c{opacity:0;transition:opacity .9s var(--ease)}.rw .cast .c.on{opacity:.46}.rw.sing .cast .c.on{opacity:.54}
 /* narrower screens: the light falls across the words, so it is softer */
 @media(max-width:1279px){.rw .cast .j{opacity:.26}.rw .cast .c.on{opacity:.46}.rw.sing .cast .c.on{opacity:.5}}
-.gd{fill:#070a10;opacity:.46}.k{fill:#070a10;opacity:.56;cursor:pointer;transition:opacity .5s var(--ease);-webkit-tap-highlight-color:transparent;touch-action:manipulation}.k.hint{opacity:.24}.k.on{opacity:0}
+.gd{fill:#070a10;opacity:.46}.k{fill:#070a10;opacity:.56;cursor:pointer;transition:opacity .5s var(--ease);-webkit-tap-highlight-color:transparent}.k.hint{opacity:.24}.k.on{opacity:0}
+/* the dial (rose.js): sideways turns the rose, up and down scrolls. Each petal lights at once and goes out slowly, so the light trails behind the finger. */
+.rw,.rw svg,.k{touch-action:pan-y pinch-zoom}.rw.turn .k{transition-duration:.55s}.rw.turn .k.on{transition-duration:.07s}.rw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rw .g{pointer-events:none}@media(prefers-reduced-motion:reduce){.k{transition:none}}
 .jw{position:absolute;left:50%;top:calc(var(--d)*.5);width:calc(var(--d)*.262);height:calc(var(--d)*.262);transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;cursor:pointer;background:radial-gradient(circle,rgba(255,244,205,.55),rgba(255,226,140,0) 68%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .lamp .jw:focus-visible{border-radius:50%;outline:3px solid #fff;outline-offset:4px}.jw:before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border:solid transparent;border-width:calc(var(--d)*.027) 0 calc(var(--d)*.027) calc(var(--d)*.045);border-left-color:#241a0c}.jw.on:before{border:0;border-inline:calc(var(--d)*.014) solid #241a0c;width:calc(var(--d)*.042);height:calc(var(--d)*.05);left:50%}
 .jw:hover{background:radial-gradient(circle,rgba(255,250,228,.85),rgba(255,226,140,0) 72%)}
@@ -41,6 +43,7 @@
 @media(min-width:761px) and (min-aspect-ratio:1/1){.ph .art:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(rgba(20,22,31,0),#14161f);pointer-events:none}}
 @media(max-width:760px),(max-aspect-ratio:1/1){
  .rs .wrap{--d:min(calc(100vw - 48px),480px);display:flex;flex-direction:column}.rw{order:2;position:relative;top:0;align-self:center;margin-top:22px;scroll-margin-top:-18px}.ro{order:3;margin-top:22px;min-height:0}.nx{order:2;display:block;position:relative;z-index:1;align-self:center;margin:2px 0 0;padding:10px 0;min-height:44px;font-size:1rem;line-height:1.5;text-align:center}.nx a{color:#fff;padding:10px 0;text-underline-offset:.24em}.rn{order:4;margin-top:30px;scroll-margin-top:0}.rs noscript{order:5;margin-top:24px}
+ .rh .lead{min-height:66px;margin-top:10px}.rh .nm{font-size:1rem;line-height:1.45;color:#eef2f4}.rh .nm b{display:block;font:400 clamp(1.2rem,6.4vw,1.75rem)/1.3 Glyphic,serif;color:#fff;white-space:nowrap}
  /* here the light falls across the words, so it is softer and the words are brighter */
  .rw .cast .j{opacity:.2}.rw .cast .c.on{opacity:.4}.rw.sing .cast .c.on{opacity:.45}.ro :is(.note,.sv span,.yr),.rw figcaption{color:#eef2f4}
  .rw figcaption{margin-top:12px;font-size:.98rem}.fh{grid-template-columns:1fr}.fm #sl{grid-template-columns:minmax(0,1fr)}
