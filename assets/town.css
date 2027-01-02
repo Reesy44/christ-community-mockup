@@ -1,0 +1,22 @@
+
+#streets{position:relative;padding-bottom:0;background:linear-gradient(var(--deep),#1a212d);overflow:clip}
+#streets .chips{margin:0 0 20px}#streets .lead{margin:.8em 0 1.5em;max-width:34em}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 30px}
+.find label{font-weight:500;color:#e6ecef}
+.find input{font:400 1.06rem Commissioner,sans-serif;width:min(100%,310px);min-height:46px;padding:8px 14px;border:0;border-bottom:2px solid #c9a04a;border-radius:3px 3px 0 0;background:#22313b;color:#fff;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#a9b8c1;opacity:1}
+.find .chips:not(:empty){flex-basis:100%;margin:4px 0 0!important}.find small{color:#b9c6ce;margin-left:.5em;font-size:.9rem}
+#streets .btns{margin-top:1em}#sct{margin:1.1em 0 0;min-height:1.5em;color:#c3cfd6}
+.street{scroll-margin-top:90px}
+#tw{position:relative;height:330px;margin-top:-6px}
+#tw canvas{display:block;position:static;opacity:1;width:100%;height:100%;transition:opacity .25s;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* the street you are praying for: a thin ring and its name, at the window itself */
+#hr{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,0,.1,1)}#hr[hidden]{display:none}
+#hr:before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border-radius:50%;box-shadow:0 0 0 2px #ffe9a0,0 0 0 3.5px rgba(11,16,23,.8),inset 0 0 0 1.5px rgba(11,16,23,.6);box-sizing:border-box}
+#hr b{position:absolute;left:calc(var(--r) + 7px);top:-.85em;line-height:1.3;font-size:.95rem;font-weight:600;white-space:nowrap;color:#fff;background:rgba(13,19,28,.86);padding:.1em .5em .2em;border-radius:3px}#hr.l b{left:auto;right:calc(var(--r) + 7px)}
+.spark{position:absolute;z-index:3;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;pointer-events:none;background:radial-gradient(#fffbe8 18%,#ffdf82 34%,rgba(240,169,58,.35) 58%,rgba(240,169,58,0) 72%)}
+.tnote{padding-block:6px 34px}.tnote .note{margin:.4em 0 .5em;max-width:46em}.tl{display:flex;flex-wrap:wrap;gap:0 30px;margin:0}.tl a{display:inline-flex;align-items:center;min-height:44px}
+.street{margin:0}#streets .pick .btns{flex:none}
+@media(min-width:900px){#streets .pick{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}#streets .pick .btns{margin:0 0 .5em}#sct{margin-top:.7em}#tw{margin-top:-30px}}
+@media(prefers-reduced-motion:reduce){#hr,#tw canvas{transition:none}}
+@media print{#tw{display:none}}
