@@ -18,7 +18,11 @@ $$('[data-sunday]').forEach(el=>{const most=el.innerHTML;daily(()=>{const s=sund
 /* ---- menu ---- */
 const dl=$('dialog.menu'),shut=()=>{if(dl.open)dl.close()};$$('[data-menu]').forEach(b=>b.onclick=()=>{if(dl.open)return dl.close();dl.showModal();dl.focus()}); // the whole menu takes the focus, so a finger sees no ring; the first Tab shows it
 addEventListener('pagehide',shut);addEventListener('pageshow',e=>{if(e.persisted)shut()}); // after Back the page is there, not the menu
-const bar=$('.bar'),edge=()=>{const h=$('.hero')?innerHeight*($('.nogl')?.8:1.95):60;bar.classList.toggle('on',scrollY>(H.classList.contains('nogl')&&$('.hero')?60:h));$('.top').classList.toggle('dark',!!$('.hero,.ph[data-look=night],.ph[data-look=dusk]')&&!bar.classList.contains('on'))};addEventListener('scroll',edge,{passive:true});
+const bar=$('.bar'),edge=()=>{const h=$('.hero')?innerHeight*($('.nogl')?.8:1.95):60;bar.classList.toggle('on',scrollY>(H.classList.contains('nogl')&&$('.hero')?60:h));$('.top').classList.toggle('dark',!!$('.hero,.ph[data-look=night],.ph[data-look=dusk]')&&!bar.classList.contains('on'));if(!look)look=requestAnimationFrame(under)};
+/* The bar takes the light of the room under it: dark in the evening rooms, white by day. [what, from, to]: the part of it that is dark, in its own height (or in px from 2 up) */
+let look=0;const DARK=[['.deep,.lamp,.xm,footer.out,.ph[data-look=night],.ph[data-look=dusk]',0,1],['.dusk',.45,1],['.dawn',0,.35],['.ph[data-look=dusk]+main>.b:first-child:not(.deep)',0,90]].flatMap(([q,a,b])=>$$(q).map(e=>[e,a,b]));
+function under(){look=0;const y=bar.getBoundingClientRect().bottom+2;bar.classList.toggle('nite',DARK.some(([e,a,b])=>{const r=e.getBoundingClientRect(),h=r.height;return y>=r.top+(a>1?a:a*h)&&y<r.top+(b>1?b:b*h)}))}
+addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);
 /* ---- the light ---- */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,stage=$('[data-light]');
 /* no 3D, or not any more. The walk may have been half way: the first words go back to where they stood, and whoever reads further down keeps the same words under the eyes when the long hero becomes short. */
