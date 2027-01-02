@@ -4,12 +4,12 @@
 .room p{color:inherit}.room .ww ul{list-style:none;margin:0;padding:0}.room .tx,.room .wn>a,.room .gl{position:relative;z-index:2}.room .wn{position:relative}
 /* the glass, with the plaster edge of its opening */
 .room .gl{display:block;width:var(--g)}.room .gl img{width:100%;height:auto;position:relative}.room .gl:before{content:"";position:absolute;inset:-3.34% -5%;background:url(throw/reveal.webp) 0 0/100% 100%}.room .gl.ten:before{display:none}
-.room .gl .zz{display:none;position:absolute;inset:0;height:100%}.room .gl .mid{position:absolute;left:0;top:50%;width:1px;height:1px}[data-wake="top"]>.mid{position:absolute;left:0;top:200px;width:1px;height:1px}
+.room .gl .zz{display:none;position:absolute;inset:0;height:100%}.room .gl .mid{position:absolute;left:0;top:90%;width:1px;height:1px}[data-wake="top"]>.mid{position:absolute;left:0;top:405px;width:1px;height:1px}
 /* the light: a small picture, stretched. The glass in it is as wide as the window it came through. */
 .thr{position:absolute;z-index:1;pointer-events:none;width:calc(var(--g)*1.977);height:calc(var(--g)*2.46*var(--len));left:calc(var(--g)*-.87);top:calc(var(--g)*1.42);transform-origin:69% 0}.thr img{width:100%;height:100%;max-width:none;transform-origin:69% 0;opacity:.94;transition:opacity .35s,transform .35s cubic-bezier(.3,0,.1,1)}
 .wn:has(a:hover) .thr img,.wn:has(a:focus-visible) .thr img,.w2:has(.sv.on) .thr img{opacity:1;transform:scaleY(1.06)}
 .room.sleep .gl .zz{display:block;transition:opacity .9s ease-in-out}.sleep .lit .zz{opacity:0}
-.sleep [data-wake]:not(.lit) .thr img{opacity:0;transform:scaleY(.7)}.sleep .waking .thr img{transition:opacity 1.2s .45s,transform 1.2s .45s cubic-bezier(.3,0,.1,1)}
+.sleep [data-wake]:not(.lit) .thr img{opacity:0;transform:scaleY(.7)}.sleep .waking .thr img{transition:opacity 1.2s .45s,transform 1.2s .45s cubic-bezier(.3,0,.1,1)}.sleep.aisle .wn:nth-child(even) .zz{transition-delay:.2s}.sleep.aisle .waking:nth-child(even) .thr img{transition-delay:.65s}
 /* where the browser can: the sun moves on as you walk, so each light leans a little further as you pass it */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.thr{animation:walk linear both;animation-timeline:view()}@keyframes walk{from{transform:skewX(6deg)}to{transform:skewX(-7deg)}}}}
 .room h3,.room .sill h2{font-weight:400}.wn>a{display:block;color:inherit;text-decoration:none}.wn>a:hover :is(h2,h3),.wn>a:focus-visible :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}

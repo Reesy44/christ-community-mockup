@@ -53,8 +53,10 @@ async function light(){
   stage.addEventListener('touchstart',e=>{const x=e.touches[0].clientX;if(e.target.closest('input,button')){sx=null;return}L.swing=.45;held=true;drift=fv=0;tx=home?tx:px;sx=x-tx*dir;lx=x;lt=e.timeStamp},{passive:true});
   stage.addEventListener('touchmove',e=>{if(sx===null)return;const x=e.touches[0].clientX,d=e.timeStamp-lt;tx=lim((x-sx)/dir);if(d>0){fv=fv*.5+(x-lx)/d*.5;lx=x;lt=e.timeStamp}},{passive:true});
   stage.addEventListener('touchend',e=>{held=false;if(!home&&sx!==null&&e.timeStamp-lt<60)tx=lim(tx+fv*130/dir)},{passive:true});stage.addEventListener('touchcancel',()=>held=false,{passive:true});
-  /* once a visit, in the first room, the light drifts out and back by itself. That is the only hint. */
-  if(!home)setTimeout(()=>{let seen=1;try{seen=sessionStorage.getItem('ccc-drift');if(!seen&&!tx&&L.az===null)sessionStorage.setItem('ccc-drift',1)}catch(e){}if(!seen&&!tx&&L.az===null)drift=performance.now()},900);
+  /* once a visit, in the first room, the light drifts out and back by itself. With a finger there are words with it, until somebody has moved the light once. */
+  let tip=null;const told=()=>{if(!tip)return;const e=tip;tip=null;e.classList.remove('in');setTimeout(()=>e.remove(),450)},tell=()=>{if(!matchMedia('(pointer:coarse) and (max-width:760px),(pointer:coarse) and (max-aspect-ratio:1/1)').matches||store.get('drag',0)||scrollY>200)return;tip=document.createElement('p');tip.className='tip';tip.setAttribute('aria-hidden','true');tip.innerHTML='<i></i>Drag the light';stage.append(tip);tip.offsetWidth;tip.classList.add('in');setTimeout(told,6000)};
+  if(!home){let hx=0,moved=false;stage.addEventListener('touchstart',e=>{hx=e.touches[0].clientX},{passive:true});stage.addEventListener('touchmove',e=>{if(moved||sx===null||Math.abs(e.touches[0].clientX-hx)<9)return;moved=true;store.set('drag',1);told()},{passive:true})}
+  if(!home)setTimeout(()=>{let seen=1;try{seen=sessionStorage.getItem('ccc-drift');if(!seen&&!tx&&L.az===null)sessionStorage.setItem('ccc-drift',1)}catch(e){}if(!seen&&!tx&&L.az===null){drift=performance.now();tell()}},900);
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw||!matchMedia('(pointer:coarse)').matches){rw=innerWidth;L.resize()}});
   const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
   function loop(now){raf=0;window.__loops=(window.__loops||0)+1;if(stop||!vis||document.hidden||dl.open)return; // nothing is drawn behind the open menu
