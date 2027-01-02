@@ -9,6 +9,7 @@ if(innerWidth<700)$$('.said .sv span').forEach(e=>e.textContent=e.textContent.re
 /* the season window: data/season.js */
 const z=$('[data-season]'),rest=z&&['','',/pic\/(\w+)/.exec($('img[src*="pic/"]',z).src)[1],$('h2',z).textContent,$('.lead',z).textContent,$('.btn',z).textContent,$('.btn',z).getAttribute('href'),'',z.dataset.tone];let hung='';
 if(z)daily(()=>{const d=ny().d,r=(window.SEASON||[]).find(r=>d>=r[0]&&d<=r[1])||rest;if(hung===r[0]+r[3])return;hung=r[0]+r[3];const[, ,g,t,x,b,u,s,c]=r,I=$$('img',z);I.forEach(i=>{const n=i.src.replace(/(pic|asleep|throw)\/\w+(?=\.webp)/,'$1/'+g);if(n!==i.src)i.src=n});$('h2',z).textContent=t;$('.lead',z).textContent=x;const m=$('.sm',z);m.textContent=s;m.hidden=!s;$('.btn',z).textContent=b;$$('a',z).forEach(a=>a.href=u);z.dataset.tone=c});
+/* an iPhone only knows :active (a finger on a window) when somebody listens */document.addEventListener('touchstart',()=>{},{passive:true});
 /* waking: the windows are asleep until nearly all of their glass is on the screen, then the glass comes alive and throws its light. Once. */
 if(calm||!('IntersectionObserver'in window))return;
 const R=$$('.room');R.forEach(r=>r.classList.add('sleep'));
