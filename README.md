@@ -17,6 +17,7 @@ The real one is https://www.christcommunityct.org
 - The gospel in 36 pieces of glass, a rose window that sorts 200 sermons, and Amazing Grace to play on six panes.
 - The week and the month as windows, from the church's own calendar. 64 panes to light, one a day. A window to color.
 - Pray for a street: seven towns at night, drawn in glass, with one window for each of 4,276 real streets.
+- Draw a sound in glass on the Sound Youth page, play it, and send it to a friend as a link.
 - Still pictures for devices without 3D. It also works with less motion, without JavaScript, and on paper.
 - An index of where every old page went, and a page of questions for the church.
 
